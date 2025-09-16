@@ -1,0 +1,2235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rentalyuk - Sewa Mobil Terpercaya</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #026aa8;
+            --secondary-color: #0284c7;
+            --accent-color: #0ea5e9;
+            --white: #ffffff;
+            --light-gray: #f8fafc;
+            --gray: #64748b;
+            --dark-gray: #334155;
+            --black: #0f172a;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            --border-radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark-gray);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Splash Screen Styles */
+        .splash-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffffff 0%, #ffffff 50%, #ffffff 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.8s ease-out, visibility 0.8s ease-out;
+        }
+
+        .splash-screen.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .splash-logo {
+            margin-bottom: 2rem;
+            animation: logoFadeIn 1.5s ease-out;
+        }
+
+        .logo-car {
+            width: 200px;
+            height: auto;
+            margin-bottom: 1rem;
+            animation: carSlideIn 1.2s ease-out 0.3s both;
+        }
+
+        .logo-image {
+            width: 200px;
+            height: auto;
+            margin-bottom: 1rem;
+            animation: carSlideIn 1.2s ease-out 0.3s both;
+        }
+
+        .logo-text {
+            font-size: 3rem;
+            font-weight: 800;
+            color: #0ea5e9;
+            text-align: center;
+            letter-spacing: 2px;
+            animation: textGlow 1.5s ease-out 0.6s both;
+        }
+
+        .loading-container {
+            margin-top: 3rem;
+            text-align: center;
+            animation: loadingFadeIn 1s ease-out 1s both;
+        }
+
+        .loading-text {
+            color: var(--white);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            opacity: 0.8;
+        }
+
+        .progress-bar {
+            width: 300px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            overflow: hidden;
+            margin: 0 auto;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #0ea5e9, #026aa8);
+            border-radius: 2px;
+            width: 0%;
+            animation: progressFill 2.5s ease-out 1.2s both;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: progressShine 1s ease-in-out infinite;
+        }
+
+        .loading-dots {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            background: #0ea5e9;
+            border-radius: 50%;
+            animation: dotBounce 1.4s ease-in-out infinite both;
+        }
+
+        .dot:nth-child(1) { animation-delay: -0.32s; }
+        .dot:nth-child(2) { animation-delay: -0.16s; }
+        .dot:nth-child(3) { animation-delay: 0s; }
+
+        /* Main Content */
+        .main-content {
+            opacity: 0;
+            transition: opacity 0.5s ease-in;
+        }
+
+        .main-content.visible {
+            opacity: 1;
+        }
+
+        /* Splash Screen Animations */
+        @keyframes logoFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes carSlideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-100px) scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0) scale(1);
+            }
+        }
+
+        @keyframes textGlow {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+                text-shadow: none;
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+                text-shadow: 0 0 20px rgba(14, 165, 233, 0.5);
+            }
+        }
+
+        @keyframes loadingFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes progressFill {
+            from {
+                width: 0%;
+            }
+            to {
+                width: 100%;
+            }
+        }
+
+        @keyframes progressShine {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        @keyframes dotBounce {
+            0%, 80%, 100% {
+                transform: scale(0);
+            }
+            40% {
+                transform: scale(1);
+            }
+        }
+
+        /* Existing styles from previous version */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-10px);
+            }
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: var(--transition);
+            border-bottom: 1px solid rgba(2, 106, 168, 0.1);
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.98);
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .nav-logo {
+            animation: fadeInLeft 0.8s ease-out;
+        }
+
+        .nav-logo img {
+            height: 50px;
+            width: auto;
+            transition: var(--transition);
+        }
+
+        .nav-logo img:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-logo-img {
+            height: 50px;
+            width: auto;
+            transition: var(--transition);
+        }
+
+        .nav-logo-img:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            align-items: center;
+            gap: 2rem;
+            animation: fadeInRight 0.8s ease-out;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 500;
+            position: relative;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+            transform: translateY(-2px);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-color);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .cart-btn {
+            background: var(--primary-color);
+            color: var(--white);
+            border: none;
+            padding: 12px 16px;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            position: relative;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cart-btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .cart-count {
+            background: var(--white);
+            color: var(--primary-color);
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .bar {
+            width: 25px;
+            height: 3px;
+            background: var(--primary-color);
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(135deg, var(--light-gray) 0%, rgba(2, 106, 168, 0.05) 100%);
+            padding-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="%23026aa8" stroke-width="0.5" opacity="0.1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            z-index: 1;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-content {
+            animation: fadeInLeft 1s ease-out;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--black);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            background: linear-gradient(135deg, var(--black) 0%, var(--primary-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            color: var(--gray);
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-image {
+            animation: fadeInRight 1s ease-out;
+            position: relative;
+        }
+
+        .hero-car {
+            width: 100%;
+            height: auto;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-lg);
+            animation: float 6s ease-in-out infinite;
+            transition: var(--transition);
+        }
+
+        .hero-car:hover {
+            transform: scale(1.02) translateY(-5px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 14px 28px;
+            border: none;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--primary-color);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 1rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        .section-subtitle {
+            font-size: 1.125rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* About Section */
+        .about {
+            padding: 6rem 0;
+            background: var(--white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .about-card {
+            background: var(--white);
+            padding: 2.5rem 2rem;
+            border-radius: var(--border-radius);
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid rgba(2, 106, 168, 0.1);
+            animation: scaleIn 0.6s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .about-card:nth-child(1) { animation-delay: 0.1s; }
+        .about-card:nth-child(2) { animation-delay: 0.2s; }
+        .about-card:nth-child(3) { animation-delay: 0.3s; }
+        .about-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-color);
+        }
+
+        .about-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            transition: var(--transition);
+        }
+
+        .about-card:hover .about-icon {
+            animation: bounce 1s;
+        }
+
+        .about-icon i {
+            font-size: 2rem;
+            color: var(--white);
+        }
+
+        .about-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--black);
+            margin-bottom: 1rem;
+        }
+
+        .about-card p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* Category Filter */
+        .category-filter {
+            padding: 4rem 0 2rem;
+            background: var(--light-gray);
+        }
+
+        .filter-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .filter-btn {
+            padding: 12px 24px;
+            border: 2px solid var(--primary-color);
+            background: transparent;
+            color: var(--primary-color);
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .filter-btn.active,
+        .filter-btn:hover {
+            background: var(--primary-color);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+
+        /* Pricing Section */
+        .pricing {
+            padding: 2rem 0 6rem;
+            background: var(--light-gray);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            animation: fadeInUp 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .pricing-card:nth-child(1) { animation-delay: 0.1s; }
+        .pricing-card:nth-child(2) { animation-delay: 0.2s; }
+        .pricing-card:nth-child(3) { animation-delay: 0.3s; }
+        .pricing-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .pricing-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .pricing-image {
+            position: relative;
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .pricing-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .pricing-card:hover .pricing-image img {
+            transform: scale(1.1);
+        }
+
+        .pricing-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            animation: pulse 2s infinite;
+        }
+
+        .pricing-badge.luxury {
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+        }
+
+        .pricing-badge.economy {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        .pricing-content {
+            padding: 2rem;
+        }
+
+        .pricing-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--black);
+            margin-bottom: 0.5rem;
+        }
+
+        .pricing-description {
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .pricing-features {
+            margin-bottom: 2rem;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            transition: var(--transition);
+        }
+
+        .feature:hover {
+            transform: translateX(5px);
+        }
+
+        .feature i {
+            color: var(--primary-color);
+            font-size: 0.875rem;
+        }
+
+        .pricing-price {
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .period {
+            color: var(--gray);
+            font-size: 1rem;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .add-to-cart:hover {
+            animation: pulse 0.3s;
+        }
+
+        /* Cart Item Styles */
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem;
+            border: 1px solid var(--light-gray);
+            border-radius: var(--border-radius);
+            margin-bottom: 1rem;
+            background: var(--white);
+            transition: var(--transition);
+        }
+
+        .cart-item:hover {
+            box-shadow: var(--shadow);
+        }
+
+        .cart-item-image {
+            width: 80px;
+            height: 60px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-name {
+            font-weight: 600;
+            color: var(--black);
+            margin-bottom: 0.25rem;
+        }
+
+        .cart-item-price {
+            color: var(--primary-color);
+            font-weight: 500;
+        }
+
+        .cart-item-controls {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .quantity-btn {
+            width: 30px;
+            height: 30px;
+            border: 1px solid var(--primary-color);
+            background: transparent;
+            color: var(--primary-color);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .quantity-btn:hover {
+            background: var(--primary-color);
+            color: var(--white);
+        }
+
+        .quantity-input {
+            width: 50px;
+            text-align: center;
+            border: 1px solid var(--light-gray);
+            border-radius: 4px;
+            padding: 0.25rem;
+        }
+
+        .remove-btn {
+            background: #ef4444;
+            color: var(--white);
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: var(--border-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.875rem;
+        }
+
+        .remove-btn:hover {
+            background: #dc2626;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(5px);
+            animation: fadeInUp 0.3s ease-out;
+        }
+
+        .modal-content {
+            background-color: var(--white);
+            margin: 5% auto;
+            padding: 0;
+            border-radius: var(--border-radius);
+            width: 90%;
+            max-width: 600px;
+            box-shadow: var(--shadow-lg);
+            animation: scaleIn 0.3s ease-out;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid rgba(2, 106, 168, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h3 {
+            color: var(--black);
+            font-weight: 600;
+        }
+
+        .close {
+            color: var(--gray);
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .close:hover {
+            color: var(--primary-color);
+            transform: scale(1.1);
+        }
+
+        .modal-body {
+            padding: 2rem;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--black);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 2px solid rgba(2, 106, 168, 0.1);
+            border-radius: var(--border-radius);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+            background: var(--white);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(2, 106, 168, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .modal-footer {
+            padding: 1.5rem 2rem;
+            border-top: 1px solid rgba(2, 106, 168, 0.1);
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        /* Success Modal */
+        .success-content {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #10b981, #059669);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            animation: bounce 1s;
+        }
+
+        .success-icon i {
+            font-size: 2rem;
+            color: var(--white);
+        }
+
+        .booking-details {
+            background: var(--light-gray);
+            padding: 1.5rem;
+            border-radius: var(--border-radius);
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+
+        .whatsapp-btn {
+            background: #25d366;
+            color: var(--white);
+            border: none;
+            padding: 14px 28px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin: 1rem 0;
+        }
+
+        .whatsapp-btn:hover {
+            background: #128c7e;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--black);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-logo img {
+            height: 40px;
+            margin-bottom: 1rem;
+            filter: brightness(0) invert(1);
+        }
+
+        .footer-logo-img {
+            height: 40px;
+            margin-bottom: 1rem;
+            filter: brightness(0) invert(1);
+        }
+
+        .footer-logo p {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        .footer-links h4,
+        .footer-social h4 {
+            color: var(--white);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: var(--gray);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background: var(--accent-color);
+            transform: translateY(-3px);
+            animation: bounce 1s;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--dark-gray);
+            padding-top: 2rem;
+            text-align: center;
+            color: var(--gray);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                left: -100%;
+                top: 80px;
+                flex-direction: column;
+                background-color: var(--white);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: var(--shadow);
+                padding: 2rem 0;
+                gap: 1rem;
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .hero-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+            
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .hero-buttons {
+                justify-content: center;
+            }
+            
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .pricing-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                text-align: center;
+            }
+            
+            .modal-content {
+                margin: 10% auto;
+                width: 95%;
+            }
+            
+            .modal-footer {
+                flex-direction: column;
+            }
+
+            .filter-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .logo-text {
+                font-size: 2rem;
+            }
+
+            .logo-car {
+                width: 150px;
+            }
+
+            .logo-image {
+                width: 150px;
+            }
+
+            .progress-bar {
+                width: 250px;
+            }
+
+            .cart-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .cart-item-controls {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .btn {
+                padding: 12px 20px;
+                font-size: 0.9rem;
+            }
+            
+            .pricing-card {
+                margin: 0 10px;
+            }
+            
+            .modal-content {
+                margin: 15% auto;
+            }
+
+            .logo-text {
+                font-size: 1.5rem;
+            }
+
+            .logo-car {
+                width: 120px;
+            }
+
+            .logo-image {
+                width: 120px;
+            }
+
+            .progress-bar {
+                width: 200px;
+            }
+        }
+
+        /* Hidden class */
+        .hidden {
+            display: none !important;
+        }
+
+        /* Loading animation */
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--white);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Splash Screen -->
+    <div class="splash-screen" id="splashScreen">
+        <div class="splash-logo">
+            <!-- Logo Rentalyuk - Ganti src dengan path logo yang sesuai -->
+            <img src="logo.png" alt="Rentalyuk Logo" class="logo-image">
+        </div>
+        
+        <div class="loading-container">
+            <div class="loading-text">Loading...</div>
+            <div class="progress-bar">
+                <div class="progress-fill"></div>
+            </div>
+            <div class="loading-dots">
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <!-- Navigation -->
+        <nav class="navbar" id="navbar">
+            <div class="nav-container">
+            <div class="nav-logo">
+                <!-- Logo Rentalyuk - Ganti src dengan path logo yang sesuai -->
+                <img src="logo.png" alt="Rentalyuk Logo" class="nav-logo-img">
+            </div>
+                <ul class="nav-menu" id="nav-menu">
+                    <li class="nav-item">
+                        <a href="#home" class="nav-link">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#about" class="nav-link">Tentang Rental</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#pricing" class="nav-link">Harga</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="#contact" class="nav-link">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <button class="cart-btn" id="cart-btn">
+                            <i class="fas fa-shopping-cart"></i>
+                            <span class="cart-count" id="cart-count">0</span>
+                        </button>
+                    </li>
+                </ul>
+                <div class="hamburger" id="hamburger">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">Rentalyuk - Sewa Mobil Terpercaya</h1>
+                    <p class="hero-subtitle">Sewa mobil impian Anda dengan harga terjangkau dan pelayanan terbaik. Pembayaran mudah melalui WhatsApp!</p>
+                    <div class="hero-buttons">
+                        <button class="btn btn-primary" onclick="scrollToSection('pricing')">Sewa Sekarang</button>
+                        <button class="btn btn-secondary" onclick="scrollToSection('pricing')">Lihat Katalog</button>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1000&q=80" alt="Hero Car" class="hero-car">
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Tentang Rentalyuk</h2>
+                    <p class="section-subtitle">Mengapa memilih layanan rental mobil kami?</p>
+                </div>
+                <div class="about-grid">
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-car"></i>
+                        </div>
+                        <h3>Mobil Berkualitas</h3>
+                        <p>Semua mobil kami dalam kondisi prima dan terawat dengan baik</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>Pelayanan 24/7</h3>
+                        <p>Layanan customer service yang siap membantu Anda kapan saja</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Asuransi Lengkap</h3>
+                        <p>Semua mobil dilengkapi dengan asuransi komprehensif</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <h3>Pembayaran WhatsApp</h3>
+                        <p>Proses pembayaran mudah dan cepat melalui WhatsApp</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Category Filter -->
+        <section class="category-filter">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Kategori Mobil</h2>
+                    <p class="section-subtitle">Pilih kategori mobil sesuai kebutuhan Anda</p>
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-category="all">Semua Kategori</button>
+                    <button class="filter-btn" data-category="sports">Mobil Sport</button>
+                    <button class="filter-btn" data-category="family">Mobil Keluarga</button>
+                    <button class="filter-btn" data-category="luxury">Mobil Mewah</button>
+                    <button class="filter-btn" data-category="economy">Mobil Ekonomis</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing" class="pricing">
+            <div class="container">
+                <div class="pricing-grid" id="pricing-grid">
+                    <!-- Cars will be dynamically loaded here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="about">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="section-title">Hubungi Kami</h2>
+                    <p class="section-subtitle">Siap membantu Anda 24/7</p>
+                </div>
+                <div class="about-grid">
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h3>Telepon</h3>
+                        <p>+62 823-1290-0386</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h3>Email</h3>
+                        <p>info@rentalyuk.com</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h3>Alamat</h3>
+                        <p>DI BUMI</p>
+                    </div>
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <h3>WhatsApp</h3>
+                        <p>+62 823-1290-0386</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                <div class="footer-logo">
+                    <!-- Logo Rentalyuk - Ganti src dengan path logo yang sesuai -->
+                    
+                    <p>Penyedia layanan rental mobil terpercaya dengan armada lengkap dan pelayanan terbaik.</p>
+                </div>
+                    <div class="footer-links">
+                        <h4>Link Cepat</h4>
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#about">Tentang Kami</a></li>
+                            <li><a href="#pricing">Harga</a></li>
+                            <li><a href="#contact">Kontak</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-social">
+                        <h4>Ikuti Kami</h4>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="footer-bottom">
+                    <p>&copy; 2024 Rentalyuk.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Booking Modal -->
+    <div id="bookingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Booking Mobil</h3>
+                <span class="close" onclick="closeBookingModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="bookingForm">
+                    <div class="form-group">
+                        <label for="customerName">Nama Lengkap</label>
+                        <input type="text" id="customerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerPhone">Nomor Telepon</label>
+                        <input type="tel" id="customerPhone" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="customerEmail">Email</label>
+                        <input type="email" id="customerEmail" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="rentalDays">Durasi Sewa (hari)</label>
+                        <input type="number" id="rentalDays" min="1" value="1" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="notes">Catatan Tambahan</label>
+                        <textarea id="notes" rows="3" placeholder="Catatan khusus untuk rental..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeBookingModal()">Batal</button>
+                <button class="btn btn-primary" onclick="submitBooking()">Konfirmasi Booking</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Booking Berhasil!</h3>
+                <span class="close" onclick="closeSuccessModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="success-content">
+                    <div class="success-icon">
+                        <i class="fas fa-check"></i>
+                    </div>
+                    <h4>Booking Anda telah berhasil dibuat!</h4>
+                    <p>Silakan lanjutkan pembayaran melalui WhatsApp.</p>
+                    <div class="booking-details" id="bookingDetails">
+                        <!-- Booking details will be inserted here -->
+                    </div>
+                    <button class="whatsapp-btn" id="whatsappBtn">
+                        <i class="fab fa-whatsapp"></i>
+                        Lanjutkan ke WhatsApp
+                    </button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeSuccessModal()">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-shopping-cart"></i> Keranjang Sewa</h3>
+                <span class="close" onclick="closeCartModal()">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div id="cartItems">
+                    <!-- Cart items will be inserted here -->
+                </div>
+                <div class="cart-empty" id="cartEmpty" style="display: none;">
+                    <div style="text-align: center; padding: 2rem;">
+                        <i class="fas fa-shopping-cart" style="font-size: 3rem; color: var(--gray); margin-bottom: 1rem;"></i>
+                        <h4>Keranjang Kosong</h4>
+                        <p>Belum ada mobil yang ditambahkan ke keranjang</p>
+                    </div>
+                </div>
+                <div class="cart-summary" id="cartSummary" style="display: none;">
+                    <div style="border-top: 2px solid var(--light-gray); padding-top: 1rem; margin-top: 1rem;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                            <strong style="font-size: 1.2rem;">Total Keranjang:</strong>
+                            <strong style="font-size: 1.2rem; color: var(--primary-color);" id="cartTotal">Rp 0</strong>
+                        </div>
+                        <button class="btn btn-primary" style="width: 100%;" onclick="proceedToBooking()">
+                            <i class="fas fa-credit-card"></i>
+                            Lanjutkan ke Booking
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeCartModal()">Tutup</button>
+                <button class="btn btn-primary" onclick="clearCart()" id="clearCartBtn" style="display: none;">
+                    <i class="fas fa-trash"></i>
+                    Kosongkan Keranjang
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Splash Screen Logic
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                const splashScreen = document.getElementById('splashScreen');
+                const mainContent = document.getElementById('mainContent');
+                
+                splashScreen.classList.add('hidden');
+                mainContent.classList.add('visible');
+                
+                // Initialize the main application after splash screen
+                initializeApp();
+            }, 2000); // Show splash for 2 seconds
+        });
+
+        // Car data
+        const cars = [
+            {
+                id: 1,
+                name: 'Bugatti Chiron',
+                category: 'sports',
+                description: 'Supercar dengan performa tinggi dan desain yang memukau',
+                price: 10000000000,
+                image: 'https://images.unsplash.com/photo-1544636331-e26879cd4d9b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                features: ['Transmisi Otomatis', 'AC & Audio Horeg', 'Biaya Kerusakan Ditanggung pelanggan'],
+                badge: 'Termahal'
+            },
+            {
+                id: 2,
+                name: 'Formula 1 RB-25',
+                category: 'sports',
+                description: 'SUV tangguh dan nyaman untuk perjalanan keluarga',
+                price: 10000000000,
+                image: 'https://cdn-9.motorsport.com/images/amp/254B8MM0/s1000/red-bull-racing-2022-f1-car-1.jpg',
+                features: ['1 Penumpang', 'Safety Features', 'RWD'],
+                badge: 'Termahal'
+            },
+            {
+                id: 3,
+                name: 'Mercedes S-Class',
+                category: 'luxury',
+                description: 'Sedan mewah dengan teknologi terdepan',
+                price: 90000000,
+                image: 'data:image/jpeg;base64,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',
+                features: ['Interior Premium', 'Advanced Technology', 'Chauffeur Available', 'Massage Seats'],
+                badge: 'Luxury'
+            },
+            {
+                id: 4,
+                name: 'Honda Brio',
+                category: 'economy',
+                description: 'Mobil ekonomis yang irit dan mudah dikendarai',
+                price: 1000000,
+                image: 'data:image/jpeg;base64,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',
+                features: ['Irit BBM', 'Mudah Dikendarai', 'Parkir Mudah', 'AC'],
+                badge: 'Hemat'
+            },
+            {
+                id: 5,
+                name: 'LA Ferrari 488 GTB',
+                category: 'sports',
+                description: 'Supercar Italia dengan performa luar biasa',
+                price: 2500000,
+                image: 'https://images.unsplash.com/photo-1583121274602-3e2820c69888?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                features: ['V8 Twin Turbo', 'Carbon Fiber Body', 'Racing Suspension', 'Premium Sound']
+            },
+            {
+                id: 6,
+                name: 'BMW X7',
+                category: 'luxury',
+                description: 'SUV mewah dengan kemewahan dan performa tinggi',
+                price: 1800000,
+                image: 'https://images.unsplash.com/photo-1555215695-3004980ad54e?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80',
+                features: ['6 Seater Luxury', 'Panoramic Roof', 'Premium Audio', 'Adaptive Cruise']
+            }
+        ];
+
+        let cart = [];
+        let currentBooking = null;
+
+        // Initialize app after splash screen
+        function initializeApp() {
+            loadCartFromStorage();
+            renderCars();
+            setupEventListeners();
+            updateCartDisplay();
+        }
+
+        // Local Storage functions
+        function saveCartToStorage() {
+            localStorage.setItem('rentalyuk_cart', JSON.stringify(cart));
+        }
+
+        function loadCartFromStorage() {
+            const savedCart = localStorage.getItem('rentalyuk_cart');
+            if (savedCart) {
+                cart = JSON.parse(savedCart);
+            }
+        }
+
+        // Format price to Indonesian Rupiah
+        function formatPrice(price) {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(price);
+        }
+
+        // Add to cart function
+        function addToCart(carId) {
+            const car = cars.find(c => c.id === carId);
+            if (!car) return;
+
+            const existingItem = cart.find(item => item.car.id === carId);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    car: car,
+                    quantity: 1,
+                    rentalDays: 1
+                });
+            }
+
+            saveCartToStorage();
+            updateCartDisplay();
+            
+            // Show success message
+            showNotification(`${car.name} berhasil ditambahkan ke keranjang!`);
+        }
+
+        // Remove from cart function
+        function removeFromCart(carId) {
+            cart = cart.filter(item => item.car.id !== carId);
+            saveCartToStorage();
+            updateCartDisplay();
+            renderCartItems();
+        }
+
+        // Update quantity function
+        function updateQuantity(carId, newQuantity) {
+            const item = cart.find(item => item.car.id === carId);
+            if (item && newQuantity > 0) {
+                item.quantity = newQuantity;
+                saveCartToStorage();
+                updateCartDisplay();
+                renderCartItems();
+            }
+        }
+
+        // Update rental days function
+        function updateRentalDays(carId, newDays) {
+            const item = cart.find(item => item.car.id === carId);
+            if (item && newDays > 0) {
+                item.rentalDays = newDays;
+                saveCartToStorage();
+                updateCartDisplay();
+                renderCartItems();
+            }
+        }
+
+        // Clear cart function
+        function clearCart() {
+            if (confirm('Apakah Anda yakin ingin mengosongkan keranjang?')) {
+                cart = [];
+                saveCartToStorage();
+                updateCartDisplay();
+                renderCartItems();
+            }
+        }
+
+        // Update cart display
+        function updateCartDisplay() {
+            const cartCount = document.getElementById('cart-count');
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCount.textContent = totalItems;
+            
+            if (totalItems > 0) {
+                cartCount.style.display = 'flex';
+            } else {
+                cartCount.style.display = 'none';
+            }
+        }
+
+        // Render cart items
+        function renderCartItems() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartEmpty = document.getElementById('cartEmpty');
+            const cartSummary = document.getElementById('cartSummary');
+            const clearCartBtn = document.getElementById('clearCartBtn');
+
+            if (cart.length === 0) {
+                cartItemsContainer.innerHTML = '';
+                cartEmpty.style.display = 'block';
+                cartSummary.style.display = 'none';
+                clearCartBtn.style.display = 'none';
+                return;
+            }
+
+            cartEmpty.style.display = 'none';
+            cartSummary.style.display = 'block';
+            clearCartBtn.style.display = 'inline-flex';
+
+            cartItemsContainer.innerHTML = cart.map(item => `
+                <div class="cart-item">
+                    <img src="${item.car.image}" alt="${item.car.name}" class="cart-item-image">
+                    <div class="cart-item-details">
+                        <div class="cart-item-name">${item.car.name}</div>
+                        <div class="cart-item-price">${formatPrice(item.car.price)}/hari</div>
+                        <div class="cart-item-controls">
+                            <div class="quantity-control">
+                                <label style="font-size: 0.875rem; margin-right: 0.5rem;">Jumlah:</label>
+                                <button class="quantity-btn" onclick="updateQuantity(${item.car.id}, ${item.quantity - 1})">-</button>
+                                <input type="number" class="quantity-input" value="${item.quantity}" min="1" 
+                                       onchange="updateQuantity(${item.car.id}, parseInt(this.value))">
+                                <button class="quantity-btn" onclick="updateQuantity(${item.car.id}, ${item.quantity + 1})">+</button>
+                            </div>
+                            <div class="quantity-control" style="margin-left: 1rem;">
+                                <label style="font-size: 0.875rem; margin-right: 0.5rem;">Hari:</label>
+                                <input type="number" class="quantity-input" value="${item.rentalDays}" min="1" 
+                                       onchange="updateRentalDays(${item.car.id}, parseInt(this.value))">
+                            </div>
+                            <button class="remove-btn" onclick="removeFromCart(${item.car.id})">
+                                <i class="fas fa-trash"></i> Hapus
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            updateCartSummary();
+        }
+
+        // Update cart summary
+        function updateCartSummary() {
+            const cartTotal = document.getElementById('cartTotal');
+            const total = cart.reduce((sum, item) => sum + (item.car.price * item.quantity * item.rentalDays), 0);
+            cartTotal.textContent = formatPrice(total);
+        }
+
+        // Open cart modal
+        function openCartModal() {
+            renderCartItems();
+            document.getElementById('cartModal').style.display = 'block';
+        }
+
+        // Close cart modal
+        function closeCartModal() {
+            document.getElementById('cartModal').style.display = 'none';
+        }
+
+        // Proceed to booking from cart
+        function proceedToBooking() {
+            if (cart.length === 0) {
+                alert('Keranjang kosong! Silakan tambahkan mobil terlebih dahulu.');
+                return;
+            }
+
+            currentBooking = { cartItems: [...cart] };
+            closeCartModal();
+            document.getElementById('bookingModal').style.display = 'block';
+        }
+
+        // Show notification
+        function showNotification(message) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 100px;
+                right: 20px;
+                background: var(--primary-color);
+                color: white;
+                padding: 1rem 1.5rem;
+                border-radius: var(--border-radius);
+                box-shadow: var(--shadow-lg);
+                z-index: 3000;
+                animation: slideInRight 0.3s ease-out;
+            `;
+            notification.textContent = message;
+
+            document.body.appendChild(notification);
+
+            // Remove notification after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'slideOutRight 0.3s ease-out';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Add CSS for notification animations
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideInRight {
+                from { transform: translateX(100%); opacity: 0; }
+                to { transform: translateX(0); opacity: 1; }
+            }
+            @keyframes slideOutRight {
+                from { transform: translateX(0); opacity: 1; }
+                to { transform: translateX(100%); opacity: 0; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Render cars
+        function renderCars(carsToRender = cars) {
+            const pricingGrid = document.getElementById('pricing-grid');
+            pricingGrid.innerHTML = '';
+
+            carsToRender.forEach((car, index) => {
+                const badgeClass = car.badge === 'Luxury' ? 'luxury' : car.badge === 'Hemat' ? 'economy' : '';
+                const badgeHtml = car.badge ? `<div class="pricing-badge ${badgeClass}">${car.badge}</div>` : '';
+                
+                const carCard = `
+                    <div class="pricing-card" data-category="${car.category}" style="animation-delay: ${index * 0.1}s">
+                        <div class="pricing-image">
+                            <img src="${car.image}" alt="${car.name}">
+                            ${badgeHtml}
+                        </div>
+                        <div class="pricing-content">
+                            <h3 class="pricing-title">${car.name}</h3>
+                            <p class="pricing-description">${car.description}</p>
+                            <div class="pricing-features">
+                                ${car.features.slice(0, 3).map(feature => `
+                                    <div class="feature">
+                                        <i class="fas fa-check"></i>
+                                        <span>${feature}</span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                            <div class="pricing-price">
+                                <span class="price">${formatPrice(car.price)}</span>
+                                <span class="period">/hari</span>
+                            </div>
+                            <button class="btn btn-primary add-to-cart" onclick="addToCart(${car.id})">
+                                <i class="fas fa-shopping-cart"></i>
+                                Tambah ke Keranjang
+                            </button>
+                        </div>
+                    </div>
+                `;
+                pricingGrid.innerHTML += carCard;
+            });
+        }
+
+        // Filter cars by category
+        function filterCars(category) {
+            const filteredCars = category === 'all' ? cars : cars.filter(car => car.category === category);
+            renderCars(filteredCars);
+            
+            // Update active filter button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            document.querySelector(`[data-category="${category}"]`).classList.add('active');
+        }
+
+        // Close booking modal
+        function closeBookingModal() {
+            document.getElementById('bookingModal').style.display = 'none';
+            document.getElementById('bookingForm').reset();
+            currentBooking = null;
+        }
+
+        // Close success modal
+        function closeSuccessModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+
+        // Submit booking
+        function submitBooking() {
+            const form = document.getElementById('bookingForm');
+            
+            const booking = {
+                id: Date.now(),
+                customerName: document.getElementById('customerName').value,
+                customerPhone: document.getElementById('customerPhone').value,
+                customerEmail: document.getElementById('customerEmail').value,
+                rentalDays: parseInt(document.getElementById('rentalDays').value) || 1,
+                notes: document.getElementById('notes').value,
+                items: currentBooking.cartItems || [],
+                totalPrice: calculateTotalPrice(),
+                createdAt: new Date()
+            };
+
+            // Validate form
+            if (!booking.customerName || !booking.customerPhone || !booking.customerEmail) {
+                alert('Mohon lengkapi semua field yang wajib diisi!');
+                return;
+            }
+
+            if (booking.items.length === 0) {
+                alert('Tidak ada item untuk dibooking!');
+                return;
+            }
+
+            // Generate WhatsApp link
+            const whatsappUrl = generateWhatsAppLink(booking);
+            
+            // Show success modal
+            showSuccessModal(booking, whatsappUrl);
+            
+            // Clear cart after successful booking
+            cart = [];
+            saveCartToStorage();
+            updateCartDisplay();
+            
+            // Close booking modal
+            closeBookingModal();
+        }
+
+        // Calculate total price
+        function calculateTotalPrice() {
+            if (!currentBooking || !currentBooking.cartItems) return 0;
+            
+            const rentalDays = parseInt(document.getElementById('rentalDays').value) || 1;
+            return currentBooking.cartItems.reduce((sum, item) => {
+                return sum + (item.car.price * item.quantity * (item.rentalDays || rentalDays));
+            }, 0);
+        }
+
+        // Generate WhatsApp link
+        function generateWhatsAppLink(booking) {
+            const phoneNumber = "6282312900386"; // Ganti dengan nomor WhatsApp tujuan
+            
+            const itemsText = booking.items.map(item => 
+                `• ${item.car.name} (${item.quantity}x, ${item.rentalDays} hari) - ${formatPrice(item.car.price * item.quantity * item.rentalDays)}`
+            ).join('\n');
+
+            const message = `Halo! Saya ingin melakukan pembayaran untuk rental mobil:
+
+📋 *Detail Booking*
+ID Booking: #${booking.id}
+Nama: ${booking.customerName}
+Email: ${booking.customerEmail}
+Telepon: ${booking.customerPhone}
+
+🚗 *Detail Mobil*
+${itemsText}
+
+💰 *Detail Pembayaran*
+Total: ${formatPrice(booking.totalPrice)}
+
+${booking.notes ? `📝 *Catatan:*\n${booking.notes}\n\n` : ''}Mohon bantuan untuk proses pembayaran. Terima kasih!`;
+
+            const encodedMessage = encodeURIComponent(message);
+            return `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+        }
+
+        // Get category name
+        function getCategoryName(category) {
+            const categoryNames = {
+                'sports': 'Mobil Sport',
+                'family': 'Mobil Keluarga',
+                'luxury': 'Mobil Mewah',
+                'economy': 'Mobil Ekonomis'
+            };
+            return categoryNames[category] || category;
+        }
+
+        // Show success modal
+        function showSuccessModal(booking, whatsappUrl) {
+            const bookingDetails = document.getElementById('bookingDetails');
+            
+            const itemsHtml = booking.items.map(item => 
+                `<p><strong>${item.car.name}</strong> - ${item.quantity}x, ${item.rentalDays} hari</p>`
+            ).join('');
+
+            bookingDetails.innerHTML = `
+                <h4>Detail Booking:</h4>
+                <p><strong>ID Booking:</strong> #${booking.id}</p>
+                <div style="margin: 1rem 0;">
+                    ${itemsHtml}
+                </div>
+                <p><strong>Total:</strong> ${formatPrice(booking.totalPrice)}</p>
+            `;
+            
+            const whatsappBtn = document.getElementById('whatsappBtn');
+            whatsappBtn.onclick = () => window.open(whatsappUrl, '_blank');
+            
+            document.getElementById('successModal').style.display = 'block';
+        }
+
+        // Scroll to section
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId).scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Setup event listeners
+        function setupEventListeners() {
+            // Cart button click
+            document.getElementById('cart-btn').addEventListener('click', openCartModal);
+
+            // Navigation scroll effect
+            window.addEventListener('scroll', () => {
+                const navbar = document.getElementById('navbar');
+                if (window.scrollY > 50) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            });
+
+            // Mobile menu toggle
+            const hamburger = document.getElementById('hamburger');
+            const navMenu = document.getElementById('nav-menu');
+
+            hamburger.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                    // Close mobile menu if open
+                    navMenu.classList.remove('active');
+                });
+            });
+
+            // Filter button event listeners
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const category = btn.getAttribute('data-category');
+                    filterCars(category);
+                });
+            });
+
+            // Close modals when clicking outside
+            window.addEventListener('click', (e) => {
+                const bookingModal = document.getElementById('bookingModal');
+                const successModal = document.getElementById('successModal');
+                const cartModal = document.getElementById('cartModal');
+                
+                if (e.target === bookingModal) {
+                    closeBookingModal();
+                }
+                if (e.target === successModal) {
+                    closeSuccessModal();
+                }
+                if (e.target === cartModal) {
+                    closeCartModal();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
+
